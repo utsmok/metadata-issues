@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set name = names.get(provider, provider) %}
+{% block title %}{{ name }} | Metadata issue register{% endblock %}
+{% block main %}
+<p><a href="{{ root }}index.html">All issues</a></p>
+<h1>{{ name }}</h1>
+{% set confirmed = issues | selectattr("status", "equalto", "confirmed") | list | length %}
+<p>{{ issues | length | number }} issues, of which {{ confirmed | number }} were confirmed by the latest automated check.</p>
+{% include "_table.html" %}
+
+{% if incidents %}
+<h2>Incidents in Open Journal Browser</h2>
+<p>Problems with {{ name }} that broke or changed a harvest of Open Journal Browser, a journal and publication dashboard of the University of Twente, and how they were found.</p>
+<table>
+  <caption class="visually-hidden">Incidents</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">What happened</th><th scope="col">Silent</th><th scope="col">How it was found</th></tr></thead>
+  <tbody>
+  {% for row in incidents | sort(attribute="date", reverse=true) %}
+    <tr><td class="nowrap">{{ row.date }}</td><td>{{ row.symptom }}</td><td>{{ row.silent }}</td><td>{{ row.how_detected }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

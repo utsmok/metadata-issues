@@ -1,0 +1,32 @@
+id: openalex-split-authors
+title: OpenAlex splits the work of one researcher over several author profiles
+kind: data
+providers: [openalex]
+severity: Wrong data
+what_happens: >-
+  OpenAlex groups publications into author profiles by matching names and
+  other clues. For some researchers it makes two or more profiles, each with
+  part of their publications. The count below covers the researchers of the
+  University of Twente and the University of Groningen that Open Journal
+  Browser links to OpenAlex.
+why_it_matters: >-
+  A researcher's profile in OpenAlex shows only part of their publications
+  and citations. Counts per researcher, h-indexes, and lists of a
+  department's output come out too low unless someone merges the profiles.
+who_is_affected: >-
+  Researchers, research offices that report output per person or per
+  department, and anyone who uses OpenAlex author profiles.
+how_to_notice: >-
+  Search OpenAlex for the researcher's name or ORCID iD and check whether
+  more than one author profile comes back.
+handling: >-
+  Open Journal Browser links each researcher in the university's research
+  information system to all OpenAlex profiles that hold their publications,
+  and counts their work over all of them. Names stay out of this register;
+  the examples are OpenAlex author ids.
+evidence:
+  - label: How OpenAlex groups authors
+    url: https://help.openalex.org/hc/en-us/articles/24347048891543-Author-disambiguation
+  - label: Where to ask OpenAlex to fix an author profile
+    url: https://help.openalex.org/hc/en-us/requests/new
+data_issue_ids: [author-openalex-split]

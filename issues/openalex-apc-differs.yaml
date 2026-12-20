@@ -1,0 +1,42 @@
+id: openalex-apc-differs
+title: OpenAlex and DOAJ give different publication fees for the same journal
+kind: data
+providers: [openalex, doaj]
+severity: Wrong data
+what_happens: >-
+  For about one in five journals that have a publication fee in both
+  OpenAlex and DOAJ, the two sources give a different fee in the same
+  currency, more than 1 percent apart. In December 2026 this held for 1,443
+  of the 7,909 journals that have a fee in both sources.
+why_it_matters: >-
+  A fee that is too low or too high distorts open access budgets and the
+  comparison of journals. Two tools that use different sources give
+  different answers to the same question, and a reader cannot tell which one
+  is right.
+who_is_affected: >-
+  Libraries and funders that plan or check publication fees, and authors who
+  compare journals.
+how_to_notice: >-
+  Compare the fee of a journal in OpenAlex and in DOAJ, in the same currency,
+  and check the journal's own page about fees.
+handling: >-
+  Open Journal Browser shows the DOAJ fee when DOAJ has one, and the OpenAlex
+  fee otherwise. Fees within 1 percent of each other, or in different
+  currencies, count as small differences and are not listed as conflicts.
+evidence:
+  - label: Source disagreements in Open Journal Browser
+    url: https://journalbrowser.samuelmok.cc/ut/discrepancies
+data_issue_ids: [journal-apc-openalex-differs]
+report_text: |-
+  Hello OpenAlex team,
+
+  In December 2026, 1,443 of the 7,909 journals that have an APC in both
+  OpenAlex and DOAJ had a different APC in the two, in the same currency and
+  more than 1 percent apart. Some examples, by ISSN-L, with the DOAJ value:
+
+  {examples}
+
+  Could you check where these prices come from, and refresh them from DOAJ or
+  from the publishers' price lists?
+
+  Thank you.

@@ -1,0 +1,43 @@
+id: openalex-country-headquarters
+title: OpenAlex gives many journals the country of their publisher's head office
+kind: data
+providers: [openalex]
+severity: Wrong data
+what_happens: >-
+  The country of a journal in OpenAlex often differs from the country of
+  publication that the ISSN Portal registers. In most of these cases OpenAlex
+  gives the country where the publisher has its head office, such as the
+  Netherlands for Elsevier or the United Kingdom for Taylor and Francis,
+  while the journal is published elsewhere. The Netherlands and the United
+  Kingdom together account for more than half of these differences.
+why_it_matters: >-
+  Reports on where journals are published, for example on the share of
+  journals from a region or on bibliodiversity, credit the countries of the
+  large publishers with journals that are edited and registered elsewhere.
+who_is_affected: >-
+  Anyone who counts journals or publications by country of publication with
+  OpenAlex data.
+how_to_notice: >-
+  Compare the country of the journal in OpenAlex with the country in its
+  ISSN Portal record.
+handling: >-
+  Open Journal Browser takes the country from the ISSN Portal first, then
+  from DOAJ, and from OpenAlex only when neither gives one.
+evidence:
+  - label: Source disagreements in Open Journal Browser
+    url: https://journalbrowser.samuelmok.cc/ut/discrepancies
+data_issue_ids: [journal-country-openalex-differs]
+report_text: |-
+  Hello OpenAlex team,
+
+  For many sources, the country_code in OpenAlex differs from the country of
+  publication in the ISSN Portal record of the journal. Most often OpenAlex
+  gives the country of the publisher's head office, such as NL for Elsevier
+  journals. Some examples, by ISSN-L, with the ISSN Portal value:
+
+  {examples}
+
+  Could you take the country of a source from its ISSN registration, or say
+  in the documentation that country_code is the publisher's country?
+
+  Thank you.

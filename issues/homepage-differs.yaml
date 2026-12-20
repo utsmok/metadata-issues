@@ -1,0 +1,30 @@
+id: homepage-differs
+title: Sources give different websites for the same journal
+kind: data
+providers: [openalex, jufo, doaj]
+severity: Extra work
+what_happens: >-
+  OpenAlex, JUFO, and DOAJ often give another website for a journal than the
+  ISSN Portal, and both addresses still load. One of them may be an older
+  address, a publisher's general page, or a page on a platform that hosts
+  the journal.
+why_it_matters: >-
+  A reader cannot tell which address is the journal's own site without
+  opening both. Tools that read a journal's policies from its website may
+  read the wrong page.
+who_is_affected: >-
+  Anyone who links to journal websites or reads journal policies from them.
+how_to_notice: >-
+  Open both addresses and compare them with the address the journal gives on
+  its own pages.
+handling: >-
+  Open Journal Browser shows the ISSN Portal address first, then the DOAJ
+  one, and lists the others as source values. Two addresses on the same site
+  count as a small difference and are not listed as conflicts.
+evidence:
+  - label: Source disagreements in Open Journal Browser
+    url: https://journalbrowser.samuelmok.cc/ut/discrepancies
+data_issue_ids:
+  - journal-homepage-openalex-differs
+  - journal-homepage-jufo-differs
+  - journal-homepage-doaj-differs

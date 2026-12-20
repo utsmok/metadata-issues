@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Issues in scholarly metadata sources</h1>
+<p class="lede">This register lists problems in the APIs and data of scholarly metadata providers such as OpenAlex, Crossref, DataCite, and DOAJ. Each issue says what happens, why it matters, and how it was found. Automated checks run every night and set the status of the issues they cover. <a href="about.html">How the register works</a>.</p>
+{% set confirmed = issues | selectattr("status", "equalto", "confirmed") | list | length %}
+<p>{{ issues | length | number }} issues, of which {{ confirmed | number }} were confirmed by the latest automated check.</p>
+
+<form class="filters" role="search" aria-label="Filter the issues">
+  <label>Provider
+    <select name="provider">
+      <option value="">All providers</option>
+      {% for p in providers %}<option value="{{ p }}">{{ names.get(p, p) }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Type
+    <select name="kind">
+      <option value="">All types</option>
+      <option value="api">API behavior</option>
+      <option value="data">Data</option>
+    </select>
+  </label>
+  <label>Effect
+    <select name="severity">
+      <option value="">All effects</option>
+      <option>Wrong data</option>
+      <option>Stops a pipeline</option>
+      <option>Extra work</option>
+    </select>
+  </label>
+  <label>Status
+    <select name="status">
+      <option value="">All statuses</option>
+      {% for key, text in status_text.items() %}<option value="{{ key }}">{{ text }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Search
+    <input type="search" name="q" placeholder="Words in the issue">
+  </label>
+</form>
+<p class="shown" aria-live="polite"></p>
+{% include "_table.html" %}
+{% endblock %}
+{% block scripts %}<script src="{{ root }}static/filter.js"></script>{% endblock %}

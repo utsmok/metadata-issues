@@ -1,0 +1,43 @@
+id: doaj-homepage-broken
+title: DOAJ lists journal websites that no longer load or that moved
+kind: data
+providers: [doaj]
+severity: Wrong data
+what_happens: >-
+  For some journals, the website that DOAJ gives no longer loads, or it
+  redirects to another site, for example the site of a former publisher or
+  a general landing page. Other sources give a working address for many of
+  these journals.
+why_it_matters: >-
+  A reader who follows the link finds an error page or the wrong site, and
+  cannot check the journal's policies, fees, or editorial board. A tool that
+  checks a journal through its website, for example for an AI policy or a
+  fee page, finds nothing and reports that the journal has no such policy.
+who_is_affected: >-
+  Authors and library staff who look up journals, and tools that read
+  journal websites with data from DOAJ.
+how_to_notice: >-
+  Open the link. Open Journal Browser checks every journal website once a
+  month and records whether it loads and where it redirects to.
+handling: >-
+  Open Journal Browser ranks a website that does not load or that moved
+  below the working ones, so the journal page links to a working website
+  when any source gives one.
+evidence:
+  - label: Source disagreements in Open Journal Browser
+    url: https://journalbrowser.samuelmok.cc/ut/discrepancies
+  - label: Where to report it
+    url: https://doaj.org/contact
+data_issue_ids: [journal-homepage-doaj-dead, journal-homepage-doaj-moved]
+report_text: |-
+  Hello DOAJ team,
+
+  For some journals, the journal URL in the DOAJ record no longer loads or redirects to another
+  site, while other sources give a working address. Some examples, by
+  ISSN-L, with the address the other sources give:
+
+  {examples}
+
+  Could you ask these journals to update the URL in their DOAJ record?
+
+  Thank you.

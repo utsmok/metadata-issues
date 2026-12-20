@@ -1,0 +1,35 @@
+id: openalex-retraction-unconfirmed
+title: OpenAlex marks works as retracted that Crossref shows no retraction for
+kind: data
+providers: [openalex, crossref]
+severity: Wrong data
+what_happens: >-
+  OpenAlex marks some works as retracted, while the Crossref record of the
+  same DOI carries no retraction notice, neither from the publisher nor from
+  the Retraction Watch data that Crossref publishes.
+why_it_matters: >-
+  A retraction is a serious mark on a researcher's record. A tool that shows
+  retractions from OpenAlex may show a work as retracted when it is not, or
+  when only a correction or an expression of concern was published.
+who_is_affected: >-
+  Research offices and integrity officers who check publication lists for
+  retractions, and the authors of the works.
+how_to_notice: >-
+  Look the DOI up in Crossref and check for an update of the type retraction,
+  and check the publisher's page of the work.
+handling: >-
+  Open Journal Browser asks Crossref about every work OpenAlex marks as
+  retracted, and shows a work as retracted only when Crossref confirms it.
+data_issue_ids: [work-retraction-openalex_only]
+report_text: |-
+  Hello OpenAlex team,
+
+  OpenAlex marks these works as retracted (is_retracted true), but their
+  Crossref records carry no retraction, from the publisher or from the
+  Retraction Watch data. By DOI:
+
+  {examples}
+
+  Could you check where the retraction flag of these works comes from?
+
+  Thank you.

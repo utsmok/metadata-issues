@@ -1,0 +1,31 @@
+id: datacite-04
+title: DataCite ignores a misspelled filter and returns the whole database
+what_happens: >-
+  When a request to the DataCite API names a filter the API does not know,
+  for example because of a typo, the API ignores the filter and answers with
+  all records. It reports success and gives no warning.
+why_it_matters: >-
+  A count or a harvest with a misspelled filter looks like a normal result.
+  In December 2026, a count of the DataCite records with a University of
+  Twente affiliation gave 2,842 with the filter affiliation-id and
+  143,813,477 with the misspelling affiliationid. The second number is the
+  size of the whole DataCite database.
+who_is_affected: >-
+  Anyone who writes or edits a query to the DataCite API by hand, and
+  anyone who uses a report or a script built on such a query.
+how_to_notice: >-
+  Compare the total of the filtered request with the total of the same
+  request without the filter. Equal totals mean that the API ignored the
+  filter.
+report_text: |-
+  Hello DataCite team,
+
+  On /dois, a filter parameter the API does not know is ignored without a
+  warning. GET /dois?affiliation-id=ror.org/006hf6230 gives meta.total 2,842,
+  while GET /dois?affiliationid=ror.org/006hf6230 (a typo) answers HTTP 200
+  with meta.total 143,813,477, the total of the whole database.
+
+  Could the API answer unknown query parameters with HTTP 400 and the name
+  of the parameter?
+
+  Thank you.

@@ -1,0 +1,31 @@
+id: openaire-09
+title: Scholexplorer returns 10 links when asked for 100 or more per page
+what_happens: >-
+  Scholexplorer, the OpenAIRE service that links publications and datasets,
+  answers a request for 100 or more links per page with 10 links and reports
+  success. A request for 99 links per page returns 99.
+why_it_matters: >-
+  A script that asks for 100 links per page and stops at the first page with
+  fewer than 100 stops after 10 links. In December 2026, a sample of 41
+  datasets linked to University of Twente publications had 206 links in
+  Scholexplorer, and such a script collected 102. Six of the 41 datasets came
+  out too low, one of them with 10 links instead of 44.
+who_is_affected: >-
+  Anyone who harvests or counts the links between publications and datasets
+  from Scholexplorer, for example to report which datasets support a
+  university's publications.
+report_text: |-
+  Hello OpenAIRE team,
+
+  On the Scholexplorer API, a page size of 100 or more returns 10 links with
+  HTTP 200. GET /v3/Links?sourceType=publication&size=100 gives 10 rows, and
+  totalPages is computed as the number of links divided by 10. The same
+  request with size=99 gives 99 rows. A harvester that asks for 100 links per
+  page and stops at a short page misses every link after the tenth. In a
+  sample of 41 dataset DOIs, such a harvester collected 102 of 206 links.
+
+  Could the API either honor page sizes of 100 or more, or answer them with
+  HTTP 400 that names the maximum? The documentation could also state the
+  maximum page size.
+
+  Thank you.

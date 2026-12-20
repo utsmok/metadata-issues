@@ -1,0 +1,45 @@
+id: issn-country-invalid
+title: The ISSN Portal gives some journals a country code that does not exist
+kind: data
+providers: [issn]
+severity: Wrong data
+what_happens: >-
+  The ISSN Portal record of a journal names the country where the journal is
+  published. For some journals that country is a code that the ISO 3166
+  country list does not contain, most often II. Such a code names no
+  country.
+why_it_matters: >-
+  A tool that counts journals by country puts these journals under a country
+  that does not exist, or drops them from the count. A tool that trusts the
+  ISSN Portal first for the country, as many do because the ISSN centres
+  register the journals, shows no usable country at all.
+who_is_affected: >-
+  Anyone who reports on journals by country of publication with ISSN Portal
+  data, for example a library that maps its open access spending per country.
+how_to_notice: >-
+  Look up the country code in the ISO 3166 list. II and other codes outside
+  the list are not countries.
+handling: >-
+  Open Journal Browser rejects a country code outside ISO 3166 and takes the
+  country from the next source, DOAJ or OpenAlex. The page of the journal
+  shows the country it uses and where it comes from.
+evidence:
+  - label: ISO 3166 country codes
+    url: https://www.iso.org/iso-3166-country-codes.html
+  - label: Source disagreements in Open Journal Browser
+    url: https://journalbrowser.samuelmok.cc/ut/discrepancies
+data_issue_ids: [journal-country-issn-rejected]
+report_text: |-
+  Hello ISSN International Centre,
+
+  Some ISSN Portal records give the country of publication as a code that is
+  not in ISO 3166-1, most often II. Tools that read the country from the ISSN
+  Portal cannot place these journals in a country. Some examples, by ISSN-L:
+
+  {examples}
+
+  Could you check these records and replace the code with the country of
+  publication, or explain what II stands for in your data so that users can
+  handle it?
+
+  Thank you.

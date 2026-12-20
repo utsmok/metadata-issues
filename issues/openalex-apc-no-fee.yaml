@@ -1,0 +1,55 @@
+id: openalex-apc-no-fee
+title: OpenAlex lists a publication fee for journals that DOAJ says charge none
+kind: data
+providers: [openalex, doaj]
+severity: Wrong data
+what_happens: >-
+  DOAJ records whether an open access journal charges authors a publication
+  fee, as the journal declares it. For some journals DOAJ says there is no
+  fee, while OpenAlex lists one, sometimes the price from before the journal
+  changed publisher. The Journal of Internet Services and Applications is an
+  example. It moved from Springer to the Brazilian Computing Society and
+  became free to publish in, while OpenAlex still lists a fee of 1,490 US
+  dollars and names Springer as its publisher.
+why_it_matters: >-
+  Authors and libraries use the fee to choose where to publish and to plan
+  budgets. A tool that reads the fee from OpenAlex shows a free journal as an
+  expensive one and steers authors away from it. Counts of diamond open
+  access journals, which charge neither authors nor readers, come out too
+  low.
+who_is_affected: >-
+  Authors choosing a journal, libraries planning open access budgets, and
+  anyone who counts diamond open access journals with OpenAlex data.
+how_to_notice: >-
+  Compare the fee in OpenAlex with the fee field of the DOAJ record and with
+  the journal's own page about fees.
+handling: >-
+  Open Journal Browser takes the fee answer from DOAJ first. When DOAJ says
+  there is no fee, the journal page shows no list price, whatever OpenAlex
+  lists, and the disagreement shows on the source disagreements page.
+evidence:
+  - label: OpenAlex record of the Journal of Internet Services and Applications
+    url: https://api.openalex.org/sources/S1250476
+  - label: DOAJ record of the same journal
+    url: https://doaj.org/toc/1869-0238
+  - label: The journal's page about fees
+    url: https://sol.sbc.org.br/journals/index.php/jisa/about
+data_issue_ids: ["journal-has_apc.apc_prices-openalex-differs"]
+report_text: |-
+  Hello OpenAlex team,
+
+  For some journals, OpenAlex lists a publication fee while DOAJ, based on the
+  journal's own declaration, says the journal charges no fee. An example is
+  the Journal of Internet Services and Applications (OpenAlex S1250476,
+  ISSN-L 1867-4828). It moved from Springer to the Brazilian Computing Society
+  (SBC) and charges no fee
+  (https://sol.sbc.org.br/journals/index.php/jisa/about), but OpenAlex lists
+  1,490 USD and names Springer Science+Business Media as the host
+  organization. More examples, by ISSN-L:
+
+  {examples}
+
+  Could you update the fee and the host organization of these sources, for
+  example from the DOAJ records?
+
+  Thank you.

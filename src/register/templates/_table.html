@@ -1,0 +1,23 @@
+<table class="issues">
+  <caption class="visually-hidden">Issues</caption>
+  <thead>
+    <tr>
+      <th scope="col">Issue</th>
+      <th scope="col">Provider</th>
+      <th scope="col">Effect</th>
+      <th scope="col">Status</th>
+      <th scope="col">Last checked</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for issue in issues %}
+    <tr data-provider="{{ issue.providers | join(' ') }}" data-kind="{{ issue.kind }}" data-severity="{{ issue.severity or '' }}" data-status="{{ issue.status }}">
+      <td><a href="{{ root }}issues/{{ issue.id }}.html">{{ issue.title }}</a></td>
+      <td>{% for p in issue.providers %}<a href="{{ root }}providers/{{ p }}.html">{{ names.get(p, p) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</td>
+      <td>{{ issue.severity or "" }}</td>
+      <td>{{ status_text[issue.status] }}</td>
+      <td class="nowrap">{{ issue.checked_on | day }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>

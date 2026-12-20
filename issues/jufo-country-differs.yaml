@@ -1,0 +1,40 @@
+id: jufo-country-differs
+title: JUFO gives another country than the ISSN Portal for many journals
+kind: data
+providers: [jufo]
+severity: Wrong data
+what_happens: >-
+  The Finnish Publication Forum (JUFO) records a country for each journal it
+  rates. For many journals that country differs from the country of
+  publication in the ISSN Portal. JUFO often gives the United States or the
+  United Kingdom where the ISSN Portal names another country.
+why_it_matters: >-
+  Counts of journals by country with JUFO data differ from counts with ISSN
+  Portal data, and a reader cannot tell which one is right without checking
+  each journal.
+who_is_affected: >-
+  Anyone who combines JUFO ratings with other journal data by country.
+how_to_notice: >-
+  Compare the country of the journal in JUFO with the country in its ISSN
+  Portal record.
+handling: >-
+  Open Journal Browser takes the country from the ISSN Portal first and shows
+  the JUFO country only as one of the source values.
+evidence:
+  - label: Source disagreements in Open Journal Browser
+    url: https://journalbrowser.samuelmok.cc/ut/discrepancies
+  - label: How to propose a change to the Publication Forum
+    url: https://tsv.fi/en/assessment-and-openness/assessment-of-publication-channels/publication-forum/propose-a-change-to-the-publication-forum
+data_issue_ids: [journal-country-jufo-differs]
+report_text: |-
+  Hello Publication Forum team,
+
+  For a number of journals, the country in the Publication Forum differs from
+  the country of publication in the journal's ISSN Portal record. Some
+  examples, by ISSN-L, with the ISSN Portal value:
+
+  {examples}
+
+  Could you check the country of these journals?
+
+  Thank you.

@@ -1,0 +1,36 @@
+id: openalex-doaj-status
+title: OpenAlex marks a few DOAJ journals as not in DOAJ or not open access
+kind: data
+providers: [openalex]
+severity: Wrong data
+what_happens: >-
+  For a few journals that DOAJ lists as open access journals, OpenAlex says
+  the journal is not in DOAJ, or not open access.
+why_it_matters: >-
+  Tools that filter on open access or on DOAJ listing with OpenAlex data
+  leave these journals out, so counts of open access journals and of open
+  access publications come out too low.
+who_is_affected: >-
+  Anyone who counts open access journals or publications with OpenAlex data.
+how_to_notice: >-
+  Look the journal up in DOAJ and compare with the is_in_doaj and is_oa
+  fields of the OpenAlex source.
+handling: >-
+  Open Journal Browser takes the DOAJ listing from DOAJ itself.
+evidence:
+  - label: Source disagreements in Open Journal Browser
+    url: https://journalbrowser.samuelmok.cc/ut/discrepancies
+data_issue_ids:
+  - journal-in_doaj-openalex-differs
+  - journal-open_access-openalex-differs
+report_text: |-
+  Hello OpenAlex team,
+
+  These journals are listed in DOAJ as open access journals, but their
+  OpenAlex sources say is_in_doaj false or is_oa false. By ISSN-L:
+
+  {examples}
+
+  Could you refresh the DOAJ status of these sources?
+
+  Thank you.

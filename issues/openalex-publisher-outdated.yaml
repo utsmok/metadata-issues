@@ -1,0 +1,52 @@
+id: openalex-publisher-outdated
+title: OpenAlex keeps the former publisher of journals that moved
+kind: data
+providers: [openalex]
+severity: Wrong data
+what_happens: >-
+  When a journal moves to another publisher, OpenAlex can keep naming the
+  former one. The Journal of Internet Services and Applications moved from
+  Springer to the Brazilian Computing Society, and European Societies moved
+  from Routledge to The MIT Press in 2025. On December 20, 2026, OpenAlex
+  still named Springer and Routledge, while DOAJ named the new publishers.
+why_it_matters: >-
+  Libraries match journals to their publisher agreements by publisher name.
+  A journal under the wrong publisher is matched to the wrong agreement, so
+  authors may be told that their fee is covered when it is not, or the other
+  way around. Counts of journals per publisher are off as well.
+who_is_affected: >-
+  Libraries and consortia that check publisher agreements, and anyone who
+  counts journals or fees per publisher with OpenAlex data.
+how_to_notice: >-
+  Compare the host organization of the OpenAlex source with the publisher in
+  DOAJ, the ISSN Portal, or on the journal's own website.
+handling: >-
+  Open Journal Browser takes the publisher from DOAJ or the ISSN Portal when
+  they give one. When OpenAlex names another publisher, the journal page
+  shows both. Different spellings of a publisher name, and imprints of the
+  same publisher, are common, so these differences are not counted as
+  errors.
+evidence:
+  - label: OpenAlex record of the Journal of Internet Services and Applications
+    url: https://api.openalex.org/sources/S1250476
+  - label: DOAJ record of the Journal of Internet Services and Applications
+    url: https://doaj.org/toc/1869-0238
+  - label: OpenAlex record of European Societies
+    url: https://api.openalex.org/sources/S118409008
+report_text: |-
+  Hello OpenAlex team,
+
+  OpenAlex names the former publisher of these journals as their host
+  organization:
+
+  - Journal of Internet Services and Applications (S1250476, ISSN-L
+    1867-4828): OpenAlex names Springer Science+Business Media. The journal
+    is published by the Brazilian Computing Society (SBC) at
+    https://sol.sbc.org.br/journals/index.php/jisa/ and DOAJ names SBC.
+  - European Societies (S118409008, ISSN-L 1461-6696): OpenAlex names
+    Routledge. The journal moved to The MIT Press in 2025, and DOAJ names
+    The MIT Press.
+
+  Could you update the host organization of these sources?
+
+  Thank you.

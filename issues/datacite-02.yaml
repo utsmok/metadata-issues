@@ -1,0 +1,32 @@
+id: datacite-02
+title: DataCite repeats the last page after 10,000 records instead of ending the list
+what_happens: >-
+  The DataCite API lists records in pages. Past record 10,000, it answers
+  every further page with the content of page 10 and reports success. It
+  never sends the empty page that would tell a script the list has ended.
+why_it_matters: >-
+  A script that follows the documented paging collects at most 10,000
+  records. If it removes duplicates, it reports 10,000. If it does not, the
+  repeated page inflates the total until the script stops. In December 2026,
+  a count of the DOIs that 4TU.ResearchData registered in DataCite came out at
+  10,000 instead of 22,311, which misses 55 percent of the collection. Without
+  a page limit, the same script kept asking for pages forever.
+who_is_affected: >-
+  Libraries and repositories that count or harvest the DataCite records of a
+  repository or an institution with more than 10,000 records. In December
+  2026, DataCite listed 161 repositories with 15,000 to 80,000 records each.
+report_text: |-
+  Hello DataCite team,
+
+  On /dois, numbered paging past record 10,000 answers with the last
+  reachable page again. For example, GET
+  /dois?client-id=delft.data4tu&page[size]=1000&page[number]=11 answers HTTP
+  200 with the records of page 10 and meta.page 10. A harvester that stops on
+  an empty page never stops, and one that removes duplicates counts 10,000
+  DOIs for a repository that holds 22,311.
+
+  Could the API answer such a request with an error (for example HTTP 400
+  that points to cursor paging), or an empty page? The documentation could
+  also state the limit next to the page[number] parameter.
+
+  Thank you.

@@ -1,0 +1,28 @@
+id: opindx-snapshot-lag
+title: Opindx shows the open access status of an older OpenAlex snapshot
+kind: data
+providers: [opindx]
+severity: Wrong data
+what_happens: >-
+  Opindx publishes journal indicators computed from a snapshot of OpenAlex.
+  Its September 2026 release uses the OpenAlex snapshot of September 23,
+  2026. Journals that changed since then keep their old status in Opindx.
+  Legal Studies became open access in 2026 and is now in DOAJ, but Opindx
+  still lists it as not open access.
+why_it_matters: >-
+  Tools that combine Opindx with live data show two answers for the same
+  journal, and reports based on Opindx alone miss changes to open access
+  made after the snapshot date.
+who_is_affected: >-
+  Anyone who uses Opindx indicators for recent decisions about journals.
+how_to_notice: >-
+  Check the snapshot date in the Opindx release and compare the status of a
+  journal with live OpenAlex or DOAJ.
+handling: >-
+  Open Journal Browser stores the Opindx release and its snapshot date with
+  the values, and compares them with live OpenAlex data on its admin pages.
+evidence:
+  - label: Opindx on Zenodo
+    url: https://zenodo.org/records/23599869
+  - label: OpenAlex record of Legal Studies
+    url: https://api.openalex.org/sources/S85654233

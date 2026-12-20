@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{{ issue.title }} | Metadata issue register{% endblock %}
+{% block main %}
+<p><a href="{{ root }}index.html">All issues</a></p>
+<h1>{{ issue.title }}</h1>
+<p class="meta">
+  {% for p in issue.providers %}<a href="{{ root }}providers/{{ p }}.html">{{ names.get(p, p) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.
+  {{ "Data" if issue.kind == "data" else "API behavior" }}{% if issue.severity %}, {{ issue.severity | lower }}{% endif %}.
+  {{ status_text[issue.status] }}{% if issue.checked_on %} on {{ issue.checked_on | day }}{% endif %}.
+</p>
+{% if issue.ready_to_share %}
+<p class="reviewed">Reviewed on {{ issue.reviewed_on | day }} and ready to share with the provider.</p>
+{% endif %}
+
+<h2>What happens</h2>
+{% if issue.what_happens != issue.title %}<p>{{ issue.what_happens }}</p>{% endif %}
+{% if issue.category and issue.what_happens == issue.title %}<p>{{ issue.category }}</p>{% endif %}
+
+<h2>Why it matters</h2>
+<p>{{ issue.why_it_matters }}</p>
+
+{% if issue.who_is_affected %}
+<h2>Who is affected</h2>
+<p>{{ issue.who_is_affected }}</p>
+{% endif %}
+
+{% if issue.how_to_notice %}
+<h2>How you would notice</h2>
+<p>{{ issue.how_to_notice }}</p>
+{% endif %}
+
+{% if issue.count is not none %}
+<h2>How many records</h2>
+<p>The data check on {{ counted_on | day }} found {{ issue.count | number }} records.{% if issue.examples %} Some examples follow.{% endif %}</p>
+{% if issue.examples %}
+{% set notes = issue.examples | selectattr("note") | list %}
+<table>
+  <caption class="visually-hidden">Examples</caption>
+  <thead><tr><th scope="col">Record</th><th scope="col">Value</th><th scope="col">Value of the other sources</th>{% if notes %}<th scope="col">Note</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for e in issue.examples %}
+    <tr>
+      <td>{% if e.key[4:5] == "-" and e.key | length == 9 %}<a href="{{ ojb_journal.format(key=e.key) }}">{{ e.title or e.key }}</a> ({{ e.key }}){% else %}{{ e.title or e.key }}{% endif %}</td>
+      <td class="value">{{ e.value or "" }}</td>
+      <td class="value">{{ e.kept or "" }}</td>
+      {% if notes %}<td>{{ e.note or "" }}</td>{% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endif %}
+
+{% if issue.provider_documents %}
+<h2>Does the provider document it</h2>
+<p>{{ issue.provider_documents }}</p>
+{% endif %}
+
+{% if issue.standard %}
+<h2>Standard</h2>
+<p>{{ issue.standard }}</p>
+{% endif %}
+
+{% if issue.handling %}
+<h2>How we handle it</h2>
+<p>{{ issue.handling }}</p>
+{% endif %}
+
+{% if issue.reproduce %}
+<h2>How to reproduce</h2>
+<pre>{{ issue.reproduce }}</pre>
+{% endif %}
+
+{% if issue.evidence %}
+<h2>Evidence</h2>
+<ul>
+{% for link in issue.evidence %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{% endfor %}
+</ul>
+{% endif %}
+
+<h2>Check history</h2>
+{% if issue.history %}
+<table>
+  <caption class="visually-hidden">Check history</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">Result</th><th scope="col">Check</th></tr></thead>
+  <tbody>
+  {% for event in issue.history | reverse %}
+    <tr><td class="nowrap">{{ event.day | day }}</td><td>{{ status_text[event.status] }}{% if event.detail %}, {{ event.detail }}{% endif %}</td><td>{{ event.source }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="note">The table lists the days the result changed and the last check.</p>
+{% else %}
+<p>No automated check covers this issue yet. The evidence above describes it.</p>
+{% endif %}
+
+<h2>Report to the provider</h2>
+{% if issue.upstream_report %}
+<p>Reported at <a href="{{ issue.upstream_report }}">{{ issue.upstream_report }}</a>.</p>
+{% else %}
+<p>Not reported yet.</p>
+{% endif %}
+{% if issue.report_text %}
+<label for="report">Report text you can send</label>
+<textarea id="report" readonly rows="12">{{ issue.report_text }}</textarea>
+<button type="button" class="copy" data-target="report">Copy report text</button>
+<span class="copied" role="status"></span>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ root }}static/copy.js"></script>{% endblock %}
