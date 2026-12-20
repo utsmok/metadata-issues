@@ -72,7 +72,7 @@ input[type="search"] { min-width: 16rem; }
 table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1rem; }
 th, td { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { font-size: 0.875rem; color: var(--muted); font-weight: 600; }
-td.value { overflow-wrap: anywhere; }
+td.value, .findings li { overflow-wrap: anywhere; }
 .nowrap { white-space: nowrap; }
 
 pre {

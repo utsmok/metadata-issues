@@ -15,6 +15,13 @@
 <h2>What happens</h2>
 {% if issue.what_happens != issue.title %}<p>{{ issue.what_happens }}</p>{% endif %}
 {% if issue.category and issue.what_happens == issue.title %}<p>{{ issue.category }}</p>{% endif %}
+{% if issue.findings %}
+<p>The check on {{ issue.findings_on | day }} found these differences:</p>
+<ul class="findings">
+  {% for finding in issue.findings %}<li>{{ finding }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
 
 <h2>Why it matters</h2>
 <p>{{ issue.why_it_matters }}</p>

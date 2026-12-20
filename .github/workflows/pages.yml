@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - name: Check out the monitor results
@@ -28,21 +30,38 @@ jobs:
           repository: utsmok/bibliofabric
           ref: monitor-data
           path: monitor
+      - name: Check out the stored API description checks
+        uses: actions/checkout@v7
+        with:
+          ref: spec-data
+          path: spec-data
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --locked
       - run: uv run ruff check
       - run: uv run ruff format --check
       - run: uv run pytest -q
+      # Only the nightly and manual runs send requests to the APIs; a push
+      # rebuilds from the stored checks.
+      - name: Check API answers against the published descriptions
+        if: github.event_name != 'push'
+        run: |
+          uv run register spec-check --out spec-data
+          cd spec-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "data: API description check $(date -u +%F)" || exit 0
+          git push -q
       - name: Build the site
         run: |
           # Without the Open Journal Browser feed the data issues show as
           # documented; the site still builds.
           if curl -fsS --retry 3 --max-time 120 \
               https://journalbrowser.samuelmok.cc/api/v1/public/data-issues -o ojb.json; then
-            uv run register build --monitor monitor --ojb ojb.json --out site
+            uv run register build --monitor monitor --specs spec-data --ojb ojb.json --out site
           else
             echo "::warning::Open Journal Browser feed unavailable"
-            uv run register build --monitor monitor --out site
+            uv run register build --monitor monitor --specs spec-data --out site
           fi
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

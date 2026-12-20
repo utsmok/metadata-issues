@@ -5,10 +5,11 @@
 <p class="lede">Research offices, libraries, and funders count publications, citations, and costs with data from open scholarly metadata sources. When a source gives wrong or incomplete data, those counts are wrong too, often without anyone noticing. This register collects such problems in one place, with the evidence, so that they can be checked, explained, and reported to the providers.</p>
 
 <h2>Where the issues come from</h2>
-<p>The register has {{ total | number }} issues from three sources:</p>
+<p>The register has {{ total | number }} issues from four sources:</p>
 <ul>
   <li>API behavior documented while building <a href="https://github.com/utsmok/bibliofabric">bibliofabric</a>, a Python client for about 50 scholarly APIs. Each behavior was coded with a fixed codebook: what goes wrong, what triggers it, how a user would notice, and whether the provider documents it. Behavior that harms no one stays out of the register.</li>
   <li>Data checks in <a href="https://journalbrowser.samuelmok.cc">Open Journal Browser</a>, which combines journal data from OpenAlex, DOAJ, the ISSN Portal, Crossref, Wikidata, and national journal registers. A data issue counts the records where a source gives a value that fails a basic check, a homepage that no longer loads, or a value that differs from the other sources.</li>
+  <li>A nightly check of the answers of APIs that publish an OpenAPI description, a file that lists the routes, the parameters, and the shape of each answer. The check sends a few ordinary requests to each API and compares the answers with the description. An API gets an issue once an answer differs from its description, or when the description itself is not valid.</li>
   <li>Case studies and incidents written up by hand, with measured effects on real institutional questions.</li>
 </ul>
 
@@ -23,7 +24,7 @@
   <dt>{{ status_text["documented"] }}</dt>
   <dd>No automated check covers the issue yet. The evidence comes from the documentation and from earlier tests.</dd>
 </dl>
-<p>The API checks run every night in the <a href="https://github.com/utsmok/bibliofabric/tree/monitor-data">bibliofabric monitor</a>. The data checks run after each weekly update of Open Journal Browser. The register rebuilds every night from both.</p>
+<p>The API checks run every night in the <a href="https://github.com/utsmok/bibliofabric/tree/monitor-data">bibliofabric monitor</a>, and the description checks run every night in this register. The data checks run after each weekly update of Open Journal Browser. The register rebuilds every night from all three.</p>
 
 <h2>Reporting an issue to a provider</h2>
 <p>Each issue has a report text that you can copy and send to the provider. Check the issue page first: the status shows whether the problem was seen recently, and the evidence shows how to see it yourself. An issue that a person has reviewed says so at the top of its page.</p>

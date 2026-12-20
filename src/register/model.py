@@ -78,6 +78,10 @@ class Issue(BaseModel):
     """OJB data issue ids this issue covers; their counts set the status."""
     count: int | None = None
     examples: list[Example] = []
+    findings: list[str] = []
+    """What the last confirming check against a published API description
+    found, one line per difference."""
+    findings_on: date | None = None
     history: list[Event] = []
 
     @property

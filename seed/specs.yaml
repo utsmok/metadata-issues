@@ -1,0 +1,90 @@
+# APIs that publish an OpenAPI description, with a few ordinary GET requests
+# each. `register spec-check` sends these requests once a night and checks
+# the answers against the description. base_url overrides the server the
+# description names.
+- provider: clinicaltrials
+  spec: https://clinicaltrials.gov/api/oas/v2
+  base_url: https://clinicaltrials.gov/api/v2
+  requests:
+    - path: /studies/{nctId}
+      path_parameters: {nctId: NCT04368728}
+    - path: /version
+- provider: crossref
+  spec: https://api.crossref.org/swagger-docs
+  base_url: https://api.crossref.org
+  requests:
+    - path: /works/{doi}
+      path_parameters: {doi: 10.1038/nature12373}
+    - path: /journals/{issn}
+      path_parameters: {issn: 0028-0836}
+- provider: doaj
+  spec: https://doaj.org/api/v4/swagger.json
+  base_url: https://doaj.org
+  requests:
+    - path: /api/search/journals/{search_query}
+      path_parameters: {search_query: "issn:1867-4828"}
+- provider: dryad
+  spec: https://datadryad.org/openapi.yml
+  base_url: https://datadryad.org/api/v2
+  requests:
+    - path: /datasets
+      query: {per_page: 2}
+- provider: europepmc
+  spec: https://www.ebi.ac.uk/europepmc/webservices/rest/v3/api-docs
+  base_url: https://www.ebi.ac.uk/europepmc/webservices/rest
+  requests:
+    - path: /search
+      query: {query: malaria, format: json, pageSize: 2}
+    - path: /{source}/{id}/citations
+      path_parameters: {source: MED, id: "23245604"}
+      query: {format: json, pageSize: 2}
+- provider: figshare
+  spec: https://docs.figshare.com/swagger.json
+  base_url: https://api.figshare.com/v2
+  requests:
+    - path: /articles
+      query: {page_size: 2}
+- provider: mesh
+  spec: https://id.nlm.nih.gov/mesh/swagger/swagger.json
+  base_url: https://id.nlm.nih.gov/mesh
+  requests:
+    - path: /lookup/descriptor
+      query: {label: malaria, match: exact}
+- provider: mirabel
+  spec: https://reseau-mirabel.info/api/openapi.json
+  base_url: https://reseau-mirabel.info/api
+  requests:
+    - path: /themes
+- provider: openalex
+  spec: https://developers.openalex.org/api-reference/openapi.json
+  base_url: https://api.openalex.org
+  requests:
+    - path: /works/{id}
+      path_parameters: {id: W2741809807}
+    - path: /sources/{id}
+      path_parameters: {id: S1250476}
+- provider: re3data
+  spec: https://www.re3data.org/api/doc.json
+  base_url: https://www.re3data.org
+  requests:
+    - path: /api/v1/repository/{id}
+      path_parameters: {id: r3d100010468}
+- provider: semanticscholar
+  spec: https://api.semanticscholar.org/graph/v1/swagger.json
+  base_url: https://api.semanticscholar.org/graph/v1
+  requests:
+    - path: /paper/{paper_id}
+      path_parameters: {paper_id: "DOI:10.1038/nature12373"}
+- provider: ukrigtr
+  spec: https://gtr.ukri.org/openapi.yaml
+  base_url: https://gtr.ukri.org/api/v3
+  requests:
+    - path: /organisations
+      query: {page: 1, size: 10}
+- provider: wikidata
+  spec: https://www.wikidata.org/w/rest.php/wikibase/v1/openapi.json
+  base_url: https://www.wikidata.org/w/rest.php
+  requests:
+    - path: /wikibase/v1/entities/items/{item_id}
+      path_parameters: {item_id: Q42}
+    - path: /wikibase/v1/property-data-types

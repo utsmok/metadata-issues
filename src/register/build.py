@@ -10,7 +10,7 @@ from pathlib import Path
 
 from jinja2 import Environment, PackageLoader, select_autoescape
 
-from . import load
+from . import load, specs
 from .model import STATUS_TEXT, Issue
 
 PACKAGE = Path(__file__).parent
@@ -44,14 +44,16 @@ def build(
     out: Path,
     monitor: Path | None,
     ojb: Path | None,
+    spec_runs: Path | None = None,
 ) -> list[Issue]:
     """Build the site from the repository at ``root`` into ``out``."""
     names = load.providers(root / "seed" / "providers.yaml")
     data, counted_on = load.ojb_issues(ojb)
+    spec_records, spec_history = specs.spec_issues(spec_runs, names)
     issues = load.assemble(
-        items=load.item_issues(root / "seed" / "items.csv", names),
+        items=load.item_issues(root / "seed" / "items.csv", names) | spec_records,
         curated_files=load.curated(root / "issues"),
-        history=load.monitor_history(monitor),
+        history=load.monitor_history(monitor) | spec_history,
         data=data,
         counted_on=counted_on,
         names=names,

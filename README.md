@@ -22,6 +22,11 @@ The site: https://utsmok.github.io/metadata-issues/
   status of the items its nightly probes cover.
 - Open Journal Browser (`/api/v1/public/data-issues`) counts the data
   issues.
+- `seed/specs.yaml`: APIs that publish an OpenAPI description, with a few
+  ordinary GET requests each. `register spec-check` sends them and checks
+  the answers against the description with Schemathesis. The nightly
+  workflow stores each run on the `spec-data` branch, and the build makes
+  an issue for each API whose answers differed from its description.
 - `seed/incidents.csv`: incidents Open Journal Browser hit in production,
   shown on the provider pages.
 - `seed/providers.yaml`: provider ids and display names.
@@ -31,16 +36,22 @@ The site: https://utsmok.github.io/metadata-issues/
 ```bash
 uv sync
 git -C ../bibliofabric worktree add --detach /tmp/monitor-data origin/monitor-data
+git worktree add --detach /tmp/spec-data origin/spec-data
 curl -s https://journalbrowser.samuelmok.cc/api/v1/public/data-issues -o /tmp/ojb.json
-uv run register build --monitor /tmp/monitor-data --ojb /tmp/ojb.json --out site
+uv run register build --monitor /tmp/monitor-data --specs /tmp/spec-data \
+  --ojb /tmp/ojb.json --out site
 ```
 
-Both `--monitor` and `--ojb` are optional; without them every issue shows
-as documented. The build warns about each data issue that no issue file
-names.
+The three options are optional. Without `--monitor` and `--ojb`, every
+issue shows as documented. Without `--specs`, the build leaves out the
+description issues. The build warns about each data issue that no issue
+file names. To run the description check yourself, use
+`uv run register spec-check --out /tmp/spec-data`. It sends about one
+request per second.
 
-The GitHub Actions workflow in `.github/workflows/pages.yml` builds and
-publishes the site every night and on every push to `main`.
+The GitHub Actions workflow in `.github/workflows/pages.yml` runs the
+description check and publishes the site every night, and rebuilds the site
+from the stored checks on every push to `main`.
 
 ## Write an issue
 

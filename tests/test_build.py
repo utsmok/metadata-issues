@@ -6,7 +6,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from register import load
+from register import load, specs
 from register.build import build
 from register.model import Event, Status
 
@@ -162,3 +162,37 @@ def test_the_site_builds_from_the_repository(tmp_path):
     assert all((site / "issues" / f"{issue.id}.html").is_file() for issue in issues)
     exported = json.loads((site / "issues.json").read_text())
     assert len(exported["issues"]) == len(issues)
+
+
+def _api(provider: str, failures: list[str], *, invalid: str | None = None) -> dict:
+    request = {"path": "/works", "url": "https://api.example.org/works", "status": 200}
+    return {
+        "provider": provider,
+        "spec": "https://api.example.org/openapi.json",
+        "description_error": invalid,
+        "description_invalid": invalid is not None,
+        "requests": [] if invalid else [request | {"failures": failures, "error": None}],
+    }
+
+
+def test_description_checks_become_issues_once_confirmed(tmp_path):
+    runs = {
+        "2026-12-19": [
+            _api("crossref", ["Response violates schema: 13 is not of type string"]),
+            _api("openalex", []),
+            _api("dryad", [], invalid="The description is not valid OpenAPI."),
+        ],
+        "2026-12-20": [_api("crossref", []), _api("openalex", [])],
+    }
+    for day, apis in runs.items():
+        (tmp_path / f"{day}.json").write_text(json.dumps({"day": day, "apis": apis}))
+    records, history = specs.spec_issues(tmp_path, NAMES)
+
+    assert sorted(records) == ["crossref-api-description", "dryad-api-description"]
+    crossref = records["crossref-api-description"]
+    assert crossref["findings"] == [
+        "GET https://api.example.org/works: Response violates schema: 13 is not of type string"
+    ]
+    assert crossref["findings_on"] == date(2026, 12, 19)
+    assert [e.status for e in history["crossref-api-description"]] == ["confirmed", "not seen"]
+    assert records["dryad-api-description"]["title"].endswith("is not valid")
