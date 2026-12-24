@@ -1,0 +1,249 @@
+{
+ "day": "2026-12-24",
+ "schemathesis": "4.36.4",
+ "apis": [
+  {
+   "provider": "clinicaltrials",
+   "spec": "https://clinicaltrials.gov/api/oas/v2",
+   "description_error": null,
+   "description_invalid": false,
+   "requests": [
+    {
+     "path": "/studies/{nctId}",
+     "url": "https://clinicaltrials.gov/api/v2/studies/NCT04368728",
+     "status": 200,
+     "failures": [],
+     "error": null
+    },
+    {
+     "path": "/version",
+     "url": "https://clinicaltrials.gov/api/v2/version",
+     "status": 200,
+     "failures": [],
+     "error": null
+    }
+   ]
+  },
+  {
+   "provider": "crossref",
+   "spec": "https://api.crossref.org/swagger-docs",
+   "description_error": null,
+   "description_invalid": false,
+   "requests": [
+    {
+     "path": "/works/{doi}",
+     "url": "https://api.crossref.org/works/10.1038/nature12373",
+     "status": 200,
+     "failures": [
+      "Response violates schema: Additional properties are not allowed ('date-time', 'timestamp' were unexpected) (at /message/indexed)"
+     ],
+     "error": null
+    },
+    {
+     "path": "/journals/{issn}",
+     "url": "https://api.crossref.org/journals/0028-0836",
+     "status": 200,
+     "failures": [
+      "Response violates schema: \"references-backfie\" is a required property (at /message/coverage)",
+      "Response violates schema: 1797977330363 is not of type \"object\" (at /message/coverage-type/all/last-status-check-time)",
+      "Response violates schema: Additional properties are not allowed ('affiliation-ror-ids-backfile', 'funder-ror-ids-current', 'references-backfile', 'affiliation-ror-ids-current', 'funder-ror-ids-backfile' were unexpected) (at /message/coverage)",
+      "Response violates schema: Additional properties are not allowed ('deposits-affiliation-ror-ids-current', 'deposits-similarity-checking-backfile', 'deposits-affiliation-ror-ids-backfile', 'deposits-funder-ror-ids-current', 'deposits-funder-ror-ids-backfile', 'deposits-similarity-checking-current' were unexpected) (at /message/flags)",
+      "Response violates schema: [{\"type\":\"print\",\"value\":\"0028-0836\"},{\"type\":\"electronic\",\"value\":\"1476-4687\"}] is not of type \"object\" (at /message/issn-type)"
+     ],
+     "error": null
+    }
+   ]
+  },
+  {
+   "provider": "doaj",
+   "spec": "https://doaj.org/api/v4/swagger.json",
+   "description_error": null,
+   "description_invalid": false,
+   "requests": [
+    {
+     "path": "/api/search/journals/{search_query}",
+     "url": "https://doaj.org/api/search/journals/issn:1867-4828",
+     "status": 200,
+     "failures": [
+      "Response violates schema: 13 is not of type \"string\" (at /results/0/bibjson/publication_time_weeks)",
+      "Response violates schema: true is not of type \"string\" (at /results/0/bibjson/copyright/author_retains)",
+      "Response violates schema: {\"country\":\"BR\",\"name\":\"Brazilian Computing Society (SBC)\"} is not of type \"string\" (at /results/0/bibjson/publisher)",
+      "Response violates schema: {\"has_pid_scheme\":true,\"scheme\":[\"DOI\"]} is not of type \"array\" (at /results/0/bibjson/pid_scheme)",
+      "Response violates schema: {\"has_policy\":true,\"service\":[\"Open Policy Finder\"]} is not of type \"array\" (at /results/0/bibjson/deposit_policy)",
+      "Response violates schema: {\"name\":\"Brazilian Internet Steering Committee; National Computer Network La ... is not of type \"string\" (at /results/0/bibjson/institution)"
+     ],
+     "error": null
+    }
+   ]
+  },
+  {
+   "provider": "dryad",
+   "spec": "https://datadryad.org/openapi.yml",
+   "description_error": "The description is not valid OpenAPI. \"description\" is a required property Failed validating \"required\" in schema[\"$defs\"][\"response\"] On instance[\"paths\"][\"~1datasets~1{doi}\"][\"patch\"][\"responses\"][403]: {\"content\":{\"application/json\":{\"example\":{\"error\":\"Your dataset cannot be updated now\"},\"schema\":{\"$ref\":\"#/components/schemas/Error\"}}}}",
+   "description_invalid": true,
+   "requests": []
+  },
+  {
+   "provider": "europepmc",
+   "spec": "https://www.ebi.ac.uk/europepmc/webservices/rest/v3/api-docs",
+   "description_error": null,
+   "description_invalid": false,
+   "requests": [
+    {
+     "path": "/search",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=malaria&format=json&pageSize=2",
+     "status": 200,
+     "failures": [],
+     "error": null
+    },
+    {
+     "path": "/{source}/{id}/citations",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23245604/citations?format=json&pageSize=2",
+     "status": 200,
+     "failures": [],
+     "error": null
+    }
+   ]
+  },
+  {
+   "provider": "figshare",
+   "spec": "https://docs.figshare.com/swagger.json",
+   "description_error": null,
+   "description_invalid": false,
+   "requests": [
+    {
+     "path": "/articles",
+     "url": "https://api.figshare.com/v2/articles?page_size=2",
+     "status": 200,
+     "failures": [],
+     "error": null
+    }
+   ]
+  },
+  {
+   "provider": "mesh",
+   "spec": "https://id.nlm.nih.gov/mesh/swagger/swagger.json",
+   "description_error": null,
+   "description_invalid": false,
+   "requests": [
+    {
+     "path": "/lookup/descriptor",
+     "url": "https://id.nlm.nih.gov/mesh/lookup/descriptor?label=malaria&match=exact",
+     "status": 200,
+     "failures": [],
+     "error": null
+    }
+   ]
+  },
+  {
+   "provider": "mirabel",
+   "spec": "https://reseau-mirabel.info/api/openapi.json",
+   "description_error": null,
+   "description_invalid": false,
+   "requests": [
+    {
+     "path": "/themes",
+     "url": "https://reseau-mirabel.info/api/themes",
+     "status": 200,
+     "failures": [],
+     "error": null
+    }
+   ]
+  },
+  {
+   "provider": "openalex",
+   "spec": "https://developers.openalex.org/api-reference/openapi.json",
+   "description_error": null,
+   "description_invalid": false,
+   "requests": [
+    {
+     "path": "/works/{id}",
+     "url": "https://api.openalex.org/works/W2741809807",
+     "status": 200,
+     "failures": [
+      "Response violates schema: \"2026-12-24T06:58:32.768515\" is not a \"date-time\" (at /updated_date)"
+     ],
+     "error": null
+    },
+    {
+     "path": "/sources/{id}",
+     "url": "https://api.openalex.org/sources/S1250476",
+     "status": 200,
+     "failures": [
+      "Response violates schema: \"2026-12-23T12:50:41\" is not a \"date-time\" (at /updated_date)"
+     ],
+     "error": null
+    }
+   ]
+  },
+  {
+   "provider": "re3data",
+   "spec": "https://www.re3data.org/api/doc.json",
+   "description_error": null,
+   "description_invalid": false,
+   "requests": [
+    {
+     "path": "/api/v1/repository/{id}",
+     "url": "https://www.re3data.org/api/v1/repository/r3d100010468",
+     "status": 200,
+     "failures": [
+      "Undocumented Content-Type. Received: text/xml; charset=UTF-8 Documented: application/xml"
+     ],
+     "error": null
+    }
+   ]
+  },
+  {
+   "provider": "semanticscholar",
+   "spec": "https://api.semanticscholar.org/graph/v1/swagger.json",
+   "description_error": null,
+   "description_invalid": false,
+   "requests": [
+    {
+     "path": "/paper/{paper_id}",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1038/nature12373",
+     "status": 200,
+     "failures": [],
+     "error": null
+    }
+   ]
+  },
+  {
+   "provider": "ukrigtr",
+   "spec": "https://gtr.ukri.org/openapi.yaml",
+   "description_error": null,
+   "description_invalid": false,
+   "requests": [
+    {
+     "path": "/organisations",
+     "url": "https://gtr.ukri.org/api/v3/organisations?page=1&size=10",
+     "status": 400,
+     "failures": [],
+     "error": null
+    }
+   ]
+  },
+  {
+   "provider": "wikidata",
+   "spec": "https://www.wikidata.org/w/rest.php/wikibase/v1/openapi.json",
+   "description_error": null,
+   "description_invalid": false,
+   "requests": [
+    {
+     "path": "/wikibase/v1/entities/items/{item_id}",
+     "url": "https://www.wikidata.org/w/rest.php/wikibase/v1/entities/items/Q42",
+     "status": 200,
+     "failures": [],
+     "error": null
+    },
+    {
+     "path": "/wikibase/v1/property-data-types",
+     "url": "https://www.wikidata.org/w/rest.php/wikibase/v1/property-data-types",
+     "status": 200,
+     "failures": [],
+     "error": null
+    }
+   ]
+  }
+ ]
+}
